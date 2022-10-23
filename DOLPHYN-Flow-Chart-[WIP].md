@@ -26,11 +26,13 @@ flowchart TD
     end
     subgraph input_files
         subgraph settings
+            direction LR
             setup_genx[/genx_settings/]
             setup_global[/global_settings/]
             setup_solver[/solver_settings/]
         end
         subgraph genx
+            direction LR
             genx_gendata[/Generators_data.csv/]
             genx_genvar[/Generators_variability.csv/]
             genx_fuels[/Fuels_data.csv/]
@@ -43,6 +45,7 @@ flowchart TD
             genx_res[/Reserves.csv/]
         end
         subgraph HSC
+            direction LR
             hsc_gen[/HSC_generation.csv/]
             hsc_genvar[/HSC_generators_variability.csv/]
             hsc_g2p[/HSC_G2P.csv/]
@@ -55,7 +58,7 @@ flowchart TD
         end
     end
     settings -.-> get_settings[Get settings] -.-> setup[(Setup)]
-    genx -.-> get_settings
+    genx -.-> load_inputs
     get_settings --> load_inputs
     setup -.-> load_inputs
     load_inputs -.-> inputs[(Inputs)]
