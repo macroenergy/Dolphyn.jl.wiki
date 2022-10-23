@@ -2,29 +2,76 @@
 
 ```mermaid
 flowchart TD
-  subgraph input_files
-    subgraph genx
-    data_g1[(Generators_data.csv)]
-    data_g2[(Generators_variability.csv)]
-    data_g3[(Fuels_data.csv)]
-    data_g4[(Load_data.csv)]
-    data_g5[(Network.csv)]
-    data_g6[(CO2_cap.csv)]
-    data_g7[(Capacity_reserve_margin.csv)]
-    data_g8[(Energy_share_requirement.csv)]
-    data_g9[(Minimum_capacity_requirement.csv)]
-    data_g10[(Reserver.csv)]
+    subgraph load_inputs
+        load_load_data --> load_fuels_data --> load_generators_data --> load_generators_variability
+        load_generators_variability --> load_csr_check{CSR on?}
+
+        load_csr_check --> |Yes| load_cap_reserve_margin --> load_res_check
+        load_csr_check --> |No| load_cap_reserve_margin_trans --> load_res_check
+
+        load_res_check{Reserves?} --> |Yes| load_reserves_data --> load_mincap_check
+        load_res_check --> |No| load_mincap_check
+
+        load_mincap_check{Min. Cap req?} --> |Yes| load_minimum_capacity_requirement --> load_esr_check
+        load_mincap_check --> |No| load_esr_check
+
+        load_esr_check{ESR on?} --> |Yes| load_energy_share_requirement --> load_co2_check
+        load_esr_check --> |No| load_co2_check
+
+        load_co2_check{CO2 cap > 0?} --> |Yes| load_co2_cap --> load_period_check
+        load_co2_check --> |No| load_period_check
+
+        load_period_check{Period mapping?} --> |Yes| load_period_map --> return
+        load_period_check --> |No| return[Return inputs]
     end
-    subgraph HSC
-    data_h1[(HSC_generation.csv)]
-    data_h2[(HSC_generators_variability.csv)]
-    data_h3[(HSC_G2P.csv)]
-    data_h4[(HSC_load_data.csv)]
-    data_h5[(HSC_h2p_variability.csv)]
-    data_h6[(HSC_CO2_cap.csv)]
-    data_h7[(HSC_pipelines.csv)]
-    data_h8[(HSC_trucks.csv)]
-    data_h9[(HSC_zone_distances_miles.csv)]
+    subgraph input_files
+        subgraph settings
+            setup_genx[/genx_settings/]
+            setup_global[/global_settings/]
+            setup_solver[/solver_settings/]
+        end
+        subgraph genx
+            genx_gendata[/Generators_data.csv/]
+            genx_genvar[/Generators_variability.csv/]
+            genx_fuels[/Fuels_data.csv/]
+            genx_load[/Load_data.csv/]
+            genx_net[/Network.csv/]
+            genx_co2[/CO2_cap.csv/]
+            genx_csr[/Capacity_reserve_margin.csv/]
+            genx_esr[/Energy_share_requirement.csv/]
+            genx_mcr[/Minimum_capacity_requirement.csv/]
+            genx_res[/Reserves.csv/]
+        end
+        subgraph HSC
+            hsc_gen[/HSC_generation.csv/]
+            hsc_genvar[/HSC_generators_variability.csv/]
+            hsc_g2p[/HSC_G2P.csv/]
+            hsc_load[/HSC_load_data.csv/]
+            hsc_g2pvar[/HSC_g2p_variability.csv/]
+            hsc_co2[/HSC_CO2_cap.csv/]
+            hsc_pipe[/HSC_pipelines.csv/]
+            hsc_truck[/HSC_trucks.csv/]
+            hsc_dist[/HSC_zone_distances_miles.csv/]
+        end
     end
-  end
+    settings -.-> get_settings[Get settings] -.-> setup[(Setup)]
+    genx -.-> get_settings
+    get_settings --> load_inputs
+    setup -.-> load_inputs
+    load_inputs -.-> inputs[(Inputs)]
+
+    %%inputs_load --> load_load_data
+    %%load_load_data --> inputs_load;
+    %%load_load_data -->|T| inputs_load
+    %%load_load_data -->|SEG| inputs_load
+    %%load_load_data -->|omega| inputs_load
+    %%load_load_data -->|REP_PERIOD| inputs_load
+    %%load_load_data -->|H| inputs_load
+    %%load_load_data -->|Weights| inputs_load
+    %%load_load_data -->|hours_per_subperiod| inputs_load
+    %%load_load_data -->|INTERIOR_SUBPERIODS| inputs_load
+    %%load_load_data -->|Voll| inputs_load
+    %%load_load_data -->|pD| inputs_load
+    %%load_load_data -->|pC_D_Curtail| inputs_load
+    %%load_load_data -->|pMax_D_Curtail| inputs_load
 ```
