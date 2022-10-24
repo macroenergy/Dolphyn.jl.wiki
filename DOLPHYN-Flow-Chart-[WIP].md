@@ -1,17 +1,15 @@
 ## DOLPHYN Flow Chart
 
 ```mermaid
-flowchart TD
+flowchart TB
     subgraph Input Files
         subgraph settings[Settings]
-            direction LR
             setup_genx[/genx_settings/]
             setup_hsc[/hsc_settings/]
             setup_global[/global_settings/]
             setup_solver[/solver_settings/]
         end
-        subgraph genx[GenX]
-            direction LR
+        subgraph genx[GenX Data]
             genx_gendata[/Generators_data.csv/]
             genx_genvar[/Generators_variability.csv/]
             genx_fuels[/Fuels_data.csv/]
@@ -23,8 +21,7 @@ flowchart TD
             genx_mcr[/Minimum_capacity_requirement.csv/]
             genx_res[/Reserves.csv/]
         end
-        subgraph HSC
-            direction LR
+        subgraph HSC[HSC Data]
             hsc_gen[/HSC_generation.csv/]
             hsc_genvar[/HSC_generators_variability.csv/]
             hsc_g2p[/HSC_G2P.csv/]
@@ -36,23 +33,22 @@ flowchart TD
             hsc_dist[/HSC_zone_distances_miles.csv/]
         end
     end
+    subgraph main[Main]
+        START --> load_settings --> run_TDR{TDR == 1} -->|Yes| cluster_inputs --> configure_solver
+        run_TDR -->|No| configure_solver
+        configure_solver --> load_inputs --> run_modelh2_1{ModelH2 == 1} -->|Yes| load_h2_inputs
+        load_h2_inputs --> generate_model --> solve_model
+        run_modelh2_1 -->|No| generate_model
+        solve_model --> write_outputs --> run_modelh2_2{ModelH2 == 1} -->|Yes| write_HSC_outputs --> END
+        run_modelh2_2 -->|No| END
+        optimizer -.-> generate_model
+    end
     subgraph results[Results]
         results_genx[/Results/]
         results_hsc[/Results_HSC/]
         results_TDR[/TDR_Results/]
     end
-    subgraph main[Main]
-        START --> load_settings --> run_TDR{TimeDomainReduction == 1} -->|Yes| cluster_inputs --> configure_solver
-        run_TDR{TimeDomainReduction == 1} -->|No| configure_solver
-        configure_solver --> load_inputs --> run_modelh2_1{ModelH2 == 1} -->|Yes| load_h2_inputs
-        load_h2_inputs --> generate_model --> solve_model
-        run_modelh2_1{ModelH2 == 1} -->|No| generate_model
-        solve_model --> write_outputs --> run_modelh2_2{ModelH2 == 1} -->|Yes| write_HSC_outputs --> END
-        run_modelh2_2{ModelH2 == 1} -->|No| END
-
-        optimizer -.-> generate_model
-    end
-    settings -.-> load_settings -.-> setup[(Setup)]
+    settings -.-> load_settings -.-> setup[(setup)]
     settings -.-> cluster_inputs
 
     configure_solver -.-> optimizer[Optimizer]
@@ -60,12 +56,12 @@ flowchart TD
     genx -.-> load_inputs
     setup -.-> load_inputs
 
-    load_inputs -.-> inputs[(Inputs)]
-    load_h2_inputs -.-> inputs[(Inputs)]
+    load_inputs -.-> inputs[(inputs)]
+    load_h2_inputs -.-> inputs[(inputs)]
 
-    inputs[(Inputs)] -.-> generate_model
+    inputs[(inputs)] -.-> generate_model
     
-    generate_model -.-> model[(Model)]
+    generate_model -.-> model[(model)]
     
     model -.-> solve_model
     solve_model -.-> model
@@ -80,35 +76,31 @@ flowchart TD
 
     write_outputs -.-> results
     write_HSC_outputs -.-> results
-
-    %%inputs_load --> load_load_data
-    %%load_load_data --> inputs_load;
-    %%load_load_data -->|T| inputs_load
-    %%load_load_data -->|SEG| inputs_load
-    %%load_load_data -->|omega| inputs_load
-    %%load_load_data -->|REP_PERIOD| inputs_load
-    %%load_load_data -->|H| inputs_load
-    %%load_load_data -->|Weights| inputs_load
-    %%load_load_data -->|hours_per_subperiod| inputs_load
-    %%load_load_data -->|INTERIOR_SUBPERIODS| inputs_load
-    %%load_load_data -->|Voll| inputs_load
-    %%load_load_data -->|pD| inputs_load
-    %%load_load_data -->|pC_D_Curtail| inputs_load
-    %%load_load_data -->|pMax_D_Curtail| inputs_load
 ```
 
+## load_settings
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph load_settings_fun[load_settings]
-    direction LR
-        get_setting_paths --> create_setup[Create setup] --> load_genx_settings
+    direction TB
+        get_setting_paths --> create_setup[Create setup dict] --> load_genx_settings
         load_genx_settings --> load_hsc_settings --> load_global_settings
         load_global_settings --> load_solver_settings --> merge_settings -->
         return_setup[Return setup]
     end
+    setup_genx[/genx_settings/] -.-> load_genx_settings
+    setup_hsc[/hsc_settings/] -.-> load_hsc_settings
+    setup_global[/global_settings/] -.-> load_global_settings
+    setup_solver[/solver_settings/] -.-> load_solver_settings
+    return_setup -.-> setup[(setup)]
+```
+
+## load_inputs
+```mermaid
+flowchart TB
     subgraph load_data_fun[load_data]
-    direction LR
-        load_load_data --> load_fuels_data --> load_generators_data --> load_generators_variability
+    direction TB
+        create_inputs[Create inputs dict] --> load_load_data --> load_fuels_data --> load_generators_data --> load_generators_variability
         load_generators_variability --> load_csr_check{CSR on?}
 
         load_csr_check --> |Yes| load_cap_reserve_margin --> load_res_check
@@ -129,4 +121,8 @@ flowchart LR
         load_period_check{Period mapping?} --> |Yes| load_period_map --> return
         load_period_check --> |No| return[Return inputs]
     end
+    setup[(setup)] -.-> load_load_data
+    GenX_data[/GenX_data/] -.-> load_load_data
+    return -.-> inputs[(inputs)]
+    %%load_load_data -.->|T, SEG, omega, \nREP_PERIOD, H, Weights, \nhours_per_subperiod ,INTERIOR_SUBPERIODS, Voll, \npD, pC_D_Curtail, pMac_D_Curtail| inputs
 ```
