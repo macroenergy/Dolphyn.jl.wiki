@@ -21,7 +21,7 @@ flowchart TB
             genx_mcr[/Minimum_capacity_requirement.csv/]
             genx_res[/Reserves.csv/]
         end
-        subgraph HSC[HSC Data]
+        subgraph hsc[HSC Data]
             hsc_gen[/HSC_generation.csv/]
             hsc_genvar[/HSC_generators_variability.csv/]
             hsc_g2p[/HSC_G2P.csv/]
@@ -55,6 +55,7 @@ flowchart TB
 
     genx -.-> load_inputs
     setup -.-> load_inputs
+    hsc -.-> load_h2_inputs
 
     load_inputs -.-> inputs[(inputs)]
     load_h2_inputs -.-> inputs[(inputs)]
