@@ -133,8 +133,105 @@ After DOLPHYN has completed, you will have a new `Results` folder in the same fo
 
 
 
+# Running DOLPHYN on SuperCloud
 
+1. Open src/time_domain_reduction/time_domain_reduction.jl and src/DOLPHYN.jl in your local device’s DOLPHYN folder; delete/comment the following line in both files:
 
+`using Documenter`
+
+2. In any Run.jl files you need to use, make sure to delete or comment-out the lines:
+
+`environment_path = "../../../package_activate.jl"`
+
+`include(environment_path)`
+
+3. Open terminal and upload your local device’s DOLPHYN folder into SuperCloud
+
+`scp -r <local device file path for DOLPHYN> <user>@txe1-login.mit.edu:<SuperCloud destination file path>`
+
+4. Log into SuperCloud and check if the files were uploaded
+
+`ssh <user>@txe1-login.mit.edu`
+
+`cd <SuperCloud destination file path>`
+
+`ls`
+
+5. Check if a Julia v1.6 module is available in SuperCloud; download if not available
+
+`module avail`
+
+6. Install and build Gurobi
+
+`wget https://packages.gurobi.com/9.1/gurobi9.1.2_linux64.tar.gz`
+
+`tar -xzf gurobi9.1.2_linux64.tar.gz`
+
+`module load julia/<version of 1.6 in SuperCloud>`
+
+`julia`
+
+`julia> ENV["GUROBI_HOME"] = "/home/gridsan/<user>/gurobi912/linux64"`
+
+`julia> import Pkg`
+
+`julia> Pkg.add("Gurobi")`
+
+`julia> Pkg.build("Gurobi")`
+
+7. Test Gurobi
+
+`julia> using Gurobi`
+
+`julia> using JuMP`
+
+`julia> Model(optimizer_with_attributes(Gurobi.Optimizer))`
+
+8. Check what packages are in Julia and add or update them according to the versions specified:
+
+`julia> include("julenv.jl")
+
+`julia> Pkg.status()`
+
+9. In the future, you can activate the DOLPHYNJulEnv environment from the root DOLPHYN directory by starting Julia using:
+
+`julia --project=DOLPHYNJulEnv`
+
+or 
+
+`julia`
+
+`julia> ]`
+
+`(@v1.6) activate DOLPHYNJulEnv`
+
+Use your backspace key to exit the package manager
+
+10. Run your scenario
+
+`julia> exit()`
+
+`cd ..`
+
+`LLsub Run.sh`
+
+# SuperCloud Notations
+
+To send files to supercloud
+* scp -r (source file path) <user>@txe1-login.mit.edu:<dest>
+* include Run.jl
+
+To run files
+* ssh <user>@txe1-login.mit.edu
+* cd <scenario directory containing Run.sh file>
+* LLsub Run.sh
+
+Check on job
+* LLstat
+* emacs test.err and/or test.out 
+
+Other functions:
+* dir or ls (see what is in directory)
 
 
 
