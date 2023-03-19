@@ -16,9 +16,9 @@ This will create a txt file named my_log_file.
 
 If Gurobi is reporting a wide-range of numerical objective values, it could be useful to print the objective function to a txt file. The txt file provides coefs and the variables associated with it. This can be acheived if you run this short script after generating your EP model. 
 
-`open("obj.txt","w") do file
-    println(file, EP[:eObj])
-end`
+`open("obj.txt","w") do file`
+    `println(file, EP[:eObj])`
+`end`
 
 Further, the text file can be hard to decipher. You can utilize this script to parse your coefficient value and variable associated with it using this script. 
 
