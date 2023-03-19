@@ -6,7 +6,7 @@ Writing gurobi logs for all model logs can be useful in identifying issues with 
 
 To do so: 
 
-Add the following line to your Run.jl file right after the line where the model is generated (i.e. `EP = generate_model(mysetup, myinputs, OPTIMIZER)`
+Add the following line to your Run.jl file right after the line where the model is generated (i.e. `EP = generate_model(mysetup, myinputs, OPTIMIZER)`)
 
 `set_optimizer_attribute(EP, "LogFile", "my_log_file.txt")` 
 
