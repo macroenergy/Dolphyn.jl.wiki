@@ -3,6 +3,7 @@ Please watch the following video for an explanation for how to submit a job arra
 Here are some useful resources and scripts:
 
 [MIT Supercloud -  Job Arrays with LLsub Triples in 3 Steps](https://supercloud.mit.edu/job-arrays-llsub-triples-3-steps)
+[MIT Supercloud Practical HPC Course](https://learn.llx.edly.io/course/practical-hpc/)
 
 **Command to submit job array triple**
 
