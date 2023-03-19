@@ -31,7 +31,7 @@ julia --project=/home/gridsan/yshaker/DOLPHYN-dev_v3/DOLPHYN-dev/DOLPHYNJulEnv /
 
 ```
 
-*** Example of Julia Script Batching Run.jl Files***
+**Example of Julia Script Batching Run.jl Files**
 
 Make sure to change how your dirnames are filtered. For the directory with all the DOLPHYN models in this example, the folder names include 2040 in them, hence why anything without 2040 is filtered out. 
 
