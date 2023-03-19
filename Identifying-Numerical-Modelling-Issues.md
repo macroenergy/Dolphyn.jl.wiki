@@ -24,7 +24,8 @@ end
 
 Further, the text file can be hard to decipher. You can utilize this script to parse your coefficient value and variable associated with it using this script. 
 
-`# Open the input and output files
+```
+# Open the input and output files
 input_file = open("obj.txt", "r")
 output_file = open("output.csv", "w")
 
@@ -46,4 +47,5 @@ end
 
 # Close the input and output files
 close(input_file)
-close(output_file)`
+close(output_file)
+```
