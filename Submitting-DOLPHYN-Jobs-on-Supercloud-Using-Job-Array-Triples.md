@@ -1,5 +1,7 @@
 Please watch the following video for an explanation for how to submit a job arrays with LLsub triples
 
+[Submitting DOLPHYN Job Arrays using LLsub Triples](https://youtu.be/sfSFMUG-csM)
+
 Here are some useful resources and scripts:
 
 [MIT Supercloud -  Job Arrays with LLsub Triples in 3 Steps](https://supercloud.mit.edu/job-arrays-llsub-triples-3-steps)
