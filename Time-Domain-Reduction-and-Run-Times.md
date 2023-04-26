@@ -3,8 +3,8 @@ is relatively linear with increasing MaxPeriods, solve-time exponentially increa
 
 Included here are graphs showing the difference between TDR-time, solve-time, and total run-time across clustering by days and by weeks. The graphs on the left show run-time results from clustering by 10, 20, and 30 days. The graphs on the right show absolute and cumulative run-time results from clustering by 4, 8, and 11 weeks. These are results for highly spatially resolved inputs - 1222 generators across 64 zones. In my experience with these inputs, TDR will exceed an hour to cluster 30 or more representative days. At the same time, I have found this to be worth it, as subsequent runs across different scenarios take minutes. On the other hand, clustering representative weeks only takes a few minutes, but has a solve-time that is not a worthwhile time investment for runs across various scenarios.
 
-Absolute Run-Times
+**Absolute Run-Times**
 <img width="1728" alt="Screen Shot 2023-04-25 at 4 46 51 PM" src="https://user-images.githubusercontent.com/66444586/234400743-3f5f6da8-ee8e-405a-b603-071bccdd45c0.png">
 
-Cumulative Run-Times
+**Cumulative Run-Times**
 <img width="1727" alt="Screen Shot 2023-04-25 at 4 51 19 PM" src="https://user-images.githubusercontent.com/66444586/234400742-a1b5ea8d-1db6-48e8-98a2-f7d623320e90.png">
