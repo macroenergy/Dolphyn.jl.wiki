@@ -63,6 +63,9 @@ julia --project=/home/gridsan/yshaker/DOLPHYN-dev_v3/DOLPHYN-dev/DOLPHYNJulEnv /
 ```
 
 **Command to submit job array triple**
+If this is your first time submitting the script, the script needs to have execute permissions. First submit:
+
+'chmod u+x batch_sub_v2.sh'
 
 To use this command, navigate to where your sh file is, prior to running the LLsub command. 
 
