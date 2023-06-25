@@ -16,9 +16,7 @@ git submodule update
 julia --project=.
 
 - To RUN a model instance for the first time, following the below comments
-Type ] to bring up the package system (DOLPHYN) pkg > prompt. This indicates that the D
-![genx_as_submodule_branch_utilization](https://github.com/macroenergy/DOLPHYN/assets/25573007/9214260f-bcdc-4a76-af7f-ee6013891753)
-OLPHYN project was detected. If you see (@v1.8) pkg> as the prompt, then the project was not successfully set.
+Type ] to bring up the package system (DOLPHYN) pkg > prompt. This indicates that the DOLPHYN project was detected. If you see (@v1.8) pkg> as the prompt, then the project was not successfully set.
 Type instantiate from the (DOLPHYN) pkg prompt.
 Type st to check that the dependencies have been installed. If there is no error, it has been successful.
 Type the back key to come back to the julia> prompt.
