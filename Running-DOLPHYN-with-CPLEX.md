@@ -1,4 +1,5 @@
 NOTE: these instructions presume that you have installed CPLEX on your machine
+
 **Changes to Dolphyn.jl**
 Comment out “using Gurobi”
 ADD “using CPLEX”
