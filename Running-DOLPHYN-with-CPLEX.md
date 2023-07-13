@@ -6,7 +6,7 @@ ADD “using CPLEX”
 **global_model_settings.yml**
 Change Solver to CPLEX
 
-**genx_settings.yml **
+**genx_settings.yml**
 Change Solver to CPLEX
 
  **Set path to folder where you’ve downloaded CPLEX**
