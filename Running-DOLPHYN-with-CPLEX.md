@@ -28,4 +28,4 @@ Julia --project=*insert pathname for DOLPHYN folder* *insert run.jl pathname for
 
 **Tip**: once you are in a folder in Finder, you can copy the pathname by holding option and right-clicking the icon that appears towards the bottom of your Finder and selecting “Copy ‘folder/file’ as Pathname”
 
-### Credit: Mark Lozano -RMI
+_Credit: Mark Lozano -RMI_
