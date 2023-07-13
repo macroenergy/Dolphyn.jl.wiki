@@ -3,6 +3,10 @@ NOTE: these instructions presume that you have installed CPLEX on your machine
 Comment out “using Gurobi”
 ADD “using CPLEX”
 
+**Project.toml** 
+*ADD* CPLEX = "a076750e-1247-5638-91d2-ce28b192dca0"
+
+
 **global_model_settings.yml**
 Change Solver to CPLEX
 
