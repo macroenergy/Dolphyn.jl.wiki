@@ -11,7 +11,7 @@
 
 ## DOLPHYN developer tools
 
-- [[DOLPHYN Flow Chart [WIP]]
+- [[DOLPHYN Flow Chart (WIP)]]
 - [[DOLPHYN Model Reference]]
 
 ## DOLPHYN development blogs
