@@ -63,13 +63,13 @@ When installing either solver, add the software to your computers PATH during in
 
 You can only install a license on one computer and it is not transferable. However, you can request unlimited licenses. If you need to reinstall a license on a computer, you can find all your active licenses here: [https://www.gurobi.com/downloads/licenses/](https://www.gurobi.com/downloads/licenses/)
 
-If you used a non-default location for Gurobi or the license file, you will need to set permanent environment variables so that Julia can find them. The method to do so depends on your operating system, but there are many guides online. On a MacOS or Linux-based system you will have to edit your .bash_profile or .bash_rc file, while on Windows you can find the interface by searching for `Edit the system environment variable' in the search bar. 
+If you used a non-default location for Gurobi or the license file, you will need to set permanent environment variables so that Julia can find them. The method to do so depends on your operating system, but there are many guides online. On a MacOS or Linux-based system you will have to edit your .bash_profile or .bashrc file, while on Windows you can find the interface by searching for `Edit the system environment variable' in the search bar. 
 
 In either case you must set:
 
-8.   GRB_LICENSE_FILE = _The location of your Gurobi license file_, e.g. C:\gurobi950\gurobi.lic on my PC
+8.   GRB_LICENSE_FILE = _The location of your Gurobi license file_, e.g. C:\gurobi950\gurobi.lic on a PC or /Library/gurobi1002/gurobi.lic on a MacBook
 
-9.   GUROBI_HOME = _The location of your Gurobi bin folder_, e.g. C:\gurobi950\win64 on my PC
+9.   GUROBI_HOME = _The location of your Gurobi bin folder_, e.g. C:\gurobi950\win64 on a PC or /Library/gurobi1002/macos_universal2/ on a MacBook
 
 ## Open DOLPHYN folder in VS Code
 
@@ -89,31 +89,23 @@ Alternatively, you can run the Julia application to start a terminal, and then n
 
 `cd("...the path to your repo.../DOLPHYN-dev/Example_Systems/SmallNewEngland/ThreeZones")`
 
-If working in VS Code, you should see a screen like this:
+We no longer use `julenv.jl` to create the DOLPHYN environment and install Julia packages.
 
-![julia_start](https://user-images.githubusercontent.com/1452357/198109132-113e8f94-1bfe-4285-8015-2ecaf0f68202.png)
-
-The `julenv.jl` file will create the DOLPHYN environment and install the necessary Julia packages. Run it by typing:
-
-`julia> include("julenv.jl")`
-
-This step my take 5 - 10 minutes depending on your computer and internet connection.
-
-In the future, you can automatically load this environment by starting the Julia REPL using: `julia --project=DOLPHYNJulEnv`
-
-After the setup has completed, you should now see a screen like the one below. 
+We now can automatically load this environment by starting the Julia REPL using: `julia --project=DOLPHYN`.
 
 To check that the packages have installed correctly, you can open the Julia package manager by entering:
 
 `julia> ]`
 
-Importantly, the title to the left of your terminal input should now read `(DOLPHYNJulEnv) pkg`. To check the packages enter:
+Importantly, the title to the left of your terminal input should now read `(DOLPHYN) pkg`. If you see `(@v1.6) pkg>`, you need to load the project by entering:
 
-`(DOLPHYNJulEnv) pkg> status`
+`@v1.6) pkg> activate .`
 
-The packages and versions should match those given in `julenv.jl`.
+To check the packages enter:
 
-![julenv_created](https://user-images.githubusercontent.com/1452357/198112511-03b1daf1-21de-4ed2-a3da-bc2cb8ab065c.png)
+`(DOLPHYN) pkg> status`
+
+The packages and versions should match those given in `Project.toml` and `Manifest.toml`.
 
 ## Running your first example
 
