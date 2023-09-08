@@ -12,7 +12,7 @@ If not, I'd recommend deleting and re-cloning the entire DOLPHYN repository.
 
 ### If you are doing a fresh install
 
-In your top-level folder (generally DOLPHYN or DOLPHYN-DEV), run:
+In your top-level folder where you want to place DOLPHYN or DOLPHYN-DEV, run:
 
 -	<code>git clone --recurse-submodules https://github.com/macroenergy/DOLPHYN</code>
 
