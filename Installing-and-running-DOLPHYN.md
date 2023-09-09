@@ -67,9 +67,9 @@ If you used a non-default location for Gurobi or the license file, you will need
 
 In either case you must set:
 
-8.   GRB_LICENSE_FILE = _The location of your Gurobi license file_, e.g. C:\gurobi950\gurobi.lic on a PC or /Library/gurobi1002/gurobi.lic on a MacBook
+8.   GRB_LICENSE_FILE = _The location of your Gurobi license file_, e.g. C:\gurobi950\gurobi.lic on a PC or /Library/gurobi1002/gurobi.lic on a Mac
 
-9.   GUROBI_HOME = _The location of your Gurobi bin folder_, e.g. C:\gurobi950\win64 on a PC or /Library/gurobi1002/macos_universal2/ on a MacBook
+9.   GUROBI_HOME = _The location of your Gurobi bin folder_, e.g. C:\gurobi950\win64 on a PC or /Library/gurobi1002/macos_universal2/ on a Mac
 
 ## Open DOLPHYN folder in VS Code
 
@@ -97,7 +97,7 @@ To check that the packages have installed correctly, you can open the Julia pack
 
 `julia> ]`
 
-Importantly, the title to the left of your terminal input should now read `(DOLPHYN) pkg`. If you see `(@v1.6) pkg>`, you need to load the project by entering:
+Importantly, the title to the left of your terminal input should now read `(DOLPHYN) pkg>`. If you see `(@v1.6) pkg>`, you need to load the project by entering:
 
 `@v1.6) pkg> activate .`
 
