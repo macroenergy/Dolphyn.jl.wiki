@@ -53,7 +53,7 @@ In your command terminal (not the Julia REPL), navigate to your DOLPHYN folder t
 - <code>julia> ]</code></code>
 - <code>(DOLPHYN) pkg > st </code>
 
-##Running your first example
+## Running your first example
 Exit the package manager by hitting your backspace key. Then, navigate to one of the example systems, e.g.:
 
 `julia> cd("Example_Systems/SmallNewEngland/OneZone")`
