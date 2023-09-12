@@ -39,9 +39,9 @@ You no longer need to run <code>JulEnv.hl</code> to set up the DOLPHYN environme
 In your command terminal (not the Julia REPL), navigate to your DOLPHYN folder then run the following commands:
 
 - <code>julia --project=.</code>
-- <code>]</code>
-- <code>instantiate</code>
-- <code>build Gurobi</code> (if you plan to use Gurobi)
+- <code>julia> ]</code>
+- <code>(DOLPHYN)> instantiate</code>
+- <code>(DOLPYHN)< build Gurobi</code> (if you plan to use Gurobi)
 
 You can now press backspace to exit the Julia package manager and start using DOLPHYN
 
@@ -50,3 +50,16 @@ You can now press backspace to exit the Julia package manager and start using DO
 In your command terminal (not the Julia REPL), navigate to your DOLPHYN folder then run the following commands:
 
 - <code>julia --project=.</code>
+- <code>julia> ]</code></code>
+- <code>(DOLPHYN) > st </code>
+
+##Running your first example
+Exit the package manager by hitting your backspace key. Then, navigate to one of the example systems, e.g.:
+
+`julia> cd("Example_Systems/SmallNewEngland/OneZone")`
+
+Use the Run.jl file to run the case:
+
+`julia> include("Run.jl")`
+
+Once the model has completed, results will be written into the 'Results' directory. 
