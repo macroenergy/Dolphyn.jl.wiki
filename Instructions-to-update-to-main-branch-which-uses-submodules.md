@@ -40,8 +40,8 @@ In your command terminal (not the Julia REPL), navigate to your DOLPHYN folder t
 
 - <code>julia --project=.</code>
 - <code>julia> ]</code>
-- <code>(DOLPHYN)> instantiate</code>
-- <code>(DOLPYHN)< build Gurobi</code> (if you plan to use Gurobi)
+- <code>(DOLPHYN) pkg> instantiate</code>
+- <code>(DOLPYHN) pkg> build Gurobi</code> (if you plan to use Gurobi)
 
 You can now press backspace to exit the Julia package manager and start using DOLPHYN
 
@@ -51,7 +51,7 @@ In your command terminal (not the Julia REPL), navigate to your DOLPHYN folder t
 
 - <code>julia --project=.</code>
 - <code>julia> ]</code></code>
-- <code>(DOLPHYN) > st </code>
+- <code>(DOLPHYN) pkg > st </code>
 
 ##Running your first example
 Exit the package manager by hitting your backspace key. Then, navigate to one of the example systems, e.g.:
