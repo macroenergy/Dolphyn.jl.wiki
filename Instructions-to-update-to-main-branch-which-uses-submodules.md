@@ -39,8 +39,8 @@ You no longer need to run <code>JulEnv.hl</code> to set up the DOLPHYN environme
 In your command terminal (not the Julia REPL), navigate to your DOLPHYN folder then run the following commands:
 
 - <code>julia --project=.</code>
-- <code>julia> ]</code>
-- <code>(DOLPHYN) pkg> instantiate</code>
+- <code>julia> ]</code> (type julia to get an interactive julia (aka REPL) and then ']' at the prompt)
+- <code>(DOLPHYN) pkg> instantiate</code> (you should see DOLPHYN project name here, if not, enter `activate .`)
 - <code>(DOLPYHN) pkg> build Gurobi</code> (if you plan to use Gurobi)
 
 You can now press backspace to exit the Julia package manager and start using DOLPHYN
