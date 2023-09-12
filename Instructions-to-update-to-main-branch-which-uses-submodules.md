@@ -51,7 +51,7 @@ In your command terminal (not the Julia REPL), navigate to your DOLPHYN folder t
 
 - <code>julia --project=.</code>
 - <code>julia> ]</code></code>
-- <code>(DOLPHYN) pkg > st </code>
+- <code>(DOLPHYN) pkg> st </code>
 
 ## Running your first example
 Exit the package manager by hitting your backspace key. Then, navigate to one of the example systems, e.g.:
@@ -62,4 +62,4 @@ Use the Run.jl file to run the case:
 
 `julia> include("Run.jl")`
 
-Once the model has completed, results will be written into the 'Results' directory. 
+Once the model has completed running, results will be written into the 'Results' directory. 
