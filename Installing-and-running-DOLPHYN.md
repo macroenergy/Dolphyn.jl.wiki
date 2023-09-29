@@ -61,7 +61,7 @@ When installing either solver, add the software to your computers PATH during in
 
 7.   Save the file in whichever directory you want, taking note of the location. If you do not use the default location, you will have to take additional steps later.
 
-You can only install a license on one computer and it is not transferable. However, you can request unlimited licenses. If you need to reinstall a license on a computer, you can find all your active licenses here: [https://www.gurobi.com/downloads/licenses/](https://www.gurobi.com/downloads/licenses/)
+You can only install a license on one computer and it is not transferable. However, you can request unlimited licenses. If you need to reinstall a license on a computer, you can find all your active licenses here: [https://www.gurobi.com/downloads/licenses/](https://www.gurobi.com/downloads/licenses/).
 
 If you used a non-default location for Gurobi or the license file, you will need to set permanent environment variables so that Julia can find them. The method to do so depends on your operating system, but there are many guides online. On a MacOS or Linux-based system you will have to edit your .bash_profile or .bashrc file, while on Windows you can find the interface by searching for `Edit the system environment variable' in the search bar. 
 
