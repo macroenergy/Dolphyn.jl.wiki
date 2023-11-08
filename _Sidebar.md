@@ -14,8 +14,9 @@
 - [[DOLPHYN Flow Chart (WIP)]]
 - [[DOLPHYN Model Reference]]
 
-## DOLPHYN development blogs
+## DOLPHYN development
 
+- [[Development meeting minutes]]
 - [[Time Domain Reduction and Run Times]]
 
 ## MIT Supercloud help
@@ -25,6 +26,5 @@
 ## DOLPHYN Visualizations 
 
 - [[DOLPHYN Diagnostic Visualizations]]
-
 
 
