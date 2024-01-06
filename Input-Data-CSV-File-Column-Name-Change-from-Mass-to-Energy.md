@@ -1,4 +1,5 @@
-The following shows the CSV data file column name changes from each example case. If the current column name is empty, then there is no change to that column name so the current column name is empty. Generally the column name that contains "tonne" gets to change to "MW" or "MWh". For example,
+The following shows the CSV data file column name changes from each example case. If the current column name is empty, then there is no change to that column name so the current column name is empty. Generally the column name that contains "tonne" gets to change to "MW" or "MWh". For example, column name "Inv_Cost_Energy_p_tonne_yr" changed to "Inv_Cost_Energy_p_MWh_yr.
+
 
 #### Table 1: OneZone/HSC_G2P.csv
 | Previous Column Name | Current Column Name|
@@ -36,7 +37,6 @@ The following shows the CSV data file column name changes from each example case
 |Grey_H2
 |etaP2G_MWh_p_tonne|etaP2G
 |etaFuel_MMBtu_p_tonne|etaFuel_MMBtu_p_MWh
-|Inv_Cost_Energy_p_tonne_yr
 |Inv_Cost_Energy_p_tonne_yr|Inv_Cost_Energy_p_MWh_yr
 |Inv_Cost_p_tonne_p_hr_yr|Inv_Cost_p_MWh_yr
 |Inv_Cost_Charge_p_tonne_p_hr_yr|Inv_Cost_Charge_p_MWh_yr
