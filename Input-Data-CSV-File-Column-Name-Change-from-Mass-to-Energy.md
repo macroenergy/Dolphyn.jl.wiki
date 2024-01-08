@@ -369,7 +369,7 @@ Columns from tonne to MW:
 |Max_Flexible_Demand_Advance
 |CCS_Rate
 
-#### Table 13: ThreeZones_Liquid/HSC_load_data_liquid_old.csv
+#### Table 13: ThreeZones_Liquid/HSC_load_data_liquid.csv
 | Previous Column Names | Current Column Name
 | ------ | ---------|
 |Voll
@@ -706,7 +706,7 @@ Columns from tonne to MW:
 |Load_H2_tonne_per_hr_z2|Load_H2_MW_z2
 |Load_H2_tonne_per_hr_z3|Load_H2_MW_z3
 
-#### Table 24: Eastern_US_CSC/ThreeZones/HSC_pipelines_old.csv
+#### Table 24: Eastern_US_CSC/ThreeZones/HSC_pipelines.csv
 | Previous Column Names | Current Column Name
 | ------ | ---------|
 |H2_Pipelines
