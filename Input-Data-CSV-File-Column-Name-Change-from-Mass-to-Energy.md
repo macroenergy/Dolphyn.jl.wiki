@@ -148,7 +148,7 @@ Columns from tonne to MW:
 
 #### Table 6: ThreeZones/HSC_g2p.csv
 | Previous Column Name | Current Column Name
-| ————— | --------------
+| -------| --------------
 |H2_Resource
 |Zone
 |Commit
@@ -172,7 +172,7 @@ Columns from tonne to MW:
 
 #### Table 7: ThreeZones/HSC_generation.csv
 | Previous Column Name | Current Column Name
-| ———— | ---------------
+| ------ | ---------------
 |H2_Resource
 |Zone
 |H2_FLEX
@@ -224,7 +224,7 @@ Columns from tonne to MW:
 
 #### Table 8: ThreeZones/HSC_load_data.csv
 | Previous Column Name | Current Column Name
-| —— | -------
+| ------- | -------
 |Voll
 |Demand_Segment
 |Cost_of_Demand_Curtailment_per_Tonne|Cost_of_Demand_Curtailment_p_MWh
@@ -239,7 +239,7 @@ Columns from tonne to MW:
 
 #### Table 9: ThreeZones/HSC_pipelines.csv
 | Previous Column Name | Current Column Name
-| —— | -------
+| ------ | -------
 |H2_Pipelines
 |z1
 |z2
@@ -264,7 +264,7 @@ Columns from tonne to MW:
 
 #### Table 10:  ThreeZones/HSC_trucks.csv
 | Previous Column Name | Current Column Name
-| —— | -------
+| ------ | -------
 |H2TruckType
 |LDS
 |New_Build
@@ -277,15 +277,12 @@ Columns from tonne to MW:
 |TruckCap_tonne_per_unit|TruckCap_MW_per_unit
 |Inv_Cost_Energy_p_tonne_yr|Inv_Cost_Energy_p_MWh_yr
 |Fixed_OM_Cost_Energy_p_tonne_yr|Fixed_OM_Cost_Energy_p_MWh_yr
-
 |H2TruckCompressionEnergy
 |H2TruckCompressionUnitOpex
 |Max_Energy_Cap_tonne|Max_Energy_Cap_MWh
 |Min_Energy_Cap_tonne|Min_Energy_Cap_MWh
-
 |Full_weight_tonne_per_unit
 |Empty_weight_tonne_per_unit
-
 |AvgTruckSpeed_mile_per_hour
 |H2TruckUnitOpex_per_mile_full
 |H2TruckUnitOpex_per_mile_empty
@@ -333,68 +330,44 @@ Columns from tonne to MW:
 |Blue_H2
 |Grey_H2
 |New_Build
-|etaP2G_MWh_p_tonne
-|etaFuel_MMBtu_p_tonne
-|Inv_Cost_p_tonne_p_hr_yr
-|Inv_Cost_Charge_p_tonne_p_hr_yr
-|Inv_Cost_Energy_p_tonne_yr
-|Fixed_OM_Cost_p_tonne_p_hr_yr
-|Fixed_OM_Cost_Charge_p_tonne_p_hr_yr
-|Fixed_OM_Cost_Energy_p_tonne_yr
-|Var_OM_Cost_p_tonne
-|Var_OM_Cost_Charge_p_tonne
+|etaP2G_MWh_p_tonne|etaP2G
+|etaFuel_MMBtu_p_tonne|etaFuel_MMBtu_p_MWh
+|Inv_Cost_p_tonne_p_hr_yr|Inv_Cost_p_MWh_yr
+|Inv_Cost_Charge_p_tonne_p_hr_yr|Inv_Cost_Charge_p_MWh_yr
+|Inv_Cost_Energy_p_tonne_yr|Inv_Cost_Energy_p_MWh_yr
+|Fixed_OM_Cost_p_tonne_p_hr_yr|Fixed_OM_Cost_p_MWh_yr
+|Fixed_OM_Cost_Charge_p_tonne_p_hr_yr|Fixed_OM_Cost_Charge_p_MWh_yr
+|Fixed_OM_Cost_Energy_p_tonne_yr|Fixed_OM_Cost_Energy_p_MWh_yr
+|Var_OM_Cost_p_tonne|Var_OM_Cost_p_MWh
+|Var_OM_Cost_Charge_p_tonne|Var_OM_Cost_Charge_p_MWh
 |Fuel
-|Max_Cap_tonne_p_hr
-|Min_Cap_tonne_p_hr
-|Max_Charge_Cap_tonne_p_hr
-|Min_Charge_Cap_tonne_p_hr
-|Max_Energy_Cap_tonne
-|Min_Energy_Cap_tonne
-|Existing_Cap_tonne_p_hr
-|Existing_Charge_Cap_tonne_p_hr
-|Existing_Energy_Cap_tonne
-|Cap_Size_tonne_p_hr
+|Max_Cap_tonne_p_hr|Max_Cap_MWh
+|Min_Cap_tonne_p_hr|Min_Cap_MWh
+|Max_Charge_Cap_tonne_p_hr|Max_Charge_Cap_MWh
+|Min_Charge_Cap_tonne_p_hr|Min_Charge_Cap_MWh
+|Max_Energy_Cap_tonne|Max_Energy_Cap_MWh
+|Min_Energy_Cap_tonne|Min_Energy_Cap_MWh
+|Existing_Cap_tonne_p_hr|Existing_Cap_MWh
+|Existing_Charge_Cap_tonne_p_hr|Existing_Charge_Cap_MWh
+|Existing_Energy_Cap_tonne|Existing_Energy_Cap_MWh
+|Cap_Size_tonne_p_hr|Cap_Size_MWh
 |Ramp_Up_Percentage
 |Ramp_Down_Percentage
 |H2Gen_min_output
 |H2Stor_min_level
 |H2Stor_max_level
 |H2Stor_self_discharge_rate_p_hour
-|H2Stor_Charge_MWh_p_tonne
-|H2Stor_Charge_MMBtu_p_tonne
+|H2Stor_Charge_MWh_p_tonne|H2Stor_Charge
+|H2Stor_Charge_MMBtu_p_tonne|H2Stor_Charge_MMBtu_p_MWh
 |H2Stor_eff_charge
 |H2Stor_eff_discharge
-|Start_Cost_per_tonne_p_hr
+|Start_Cost_per_tonne_p_hr|Start_Cost_per_MW_p_hr
 |Up_Time
 |Down_Time
 |Flexible_Demand_Energy_Eff
 |Max_Flexible_Demand_Delay
 |Max_Flexible_Demand_Advance
 |CCS_Rate
-Columns from tonne to MW:
-|etaP2G_MWh_p_tonne|etaP2G
-|etaFuel_MMBtu_p_tonne|etaFuel_MMBtu_p_MWh
-|Var_OM_Cost_p_tonne|Var_OM_Cost_p_MWh
-|Var_OM_Cost_Charge_p_tonne|Var_OM_Cost_Charge_p_MWh
-|Max_Energy_Cap_tonne|Max_Energy_Cap_MWh
-|Min_Energy_Cap_tonne|Min_Energy_Cap_MWh
-|Existing_Energy_Cap_tonne|Existing_Energy_Cap_MWh
-|H2Stor_Charge_MWh_p_tonne|H2Stor_Charge
-|H2Stor_Charge_MMBtu_p_tonne|H2Stor_Charge_MMBtu_p_MWh
-|Max_Cap_tonne_p_hr|Max_Cap_MWh
-|Min_Cap_tonne_p_hr|Min_Cap_MWh
-|Max_Charge_Cap_tonne_p_hr|Max_Charge_Cap_MWh
-|Min_Charge_Cap_tonne_p_hr|Min_Charge_Cap_MWh
-|Existing_Cap_tonne_p_hr|Existing_Cap_MWh
-|Existing_Charge_Cap_tonne_p_hr|Existing_Charge_Cap_MWh
-|Cap_Size_tonne_p_hr|Cap_Size_MWh
-|Start_Cost_per_tonne_p_hr|Start_Cost_per_MW_p_hr
-|Inv_Cost_p_tonne_p_hr_yr|Inv_Cost_p_MWh_yr
-|Inv_Cost_Charge_p_tonne_p_hr_yr|Inv_Cost_Charge_p_MWh_yr
-|Fixed_OM_Cost_p_tonne_p_hr_yr|Fixed_OM_Cost_p_MWh_yr
-|Fixed_OM_Cost_Charge_p_tonne_p_hr_yr|Fixed_OM_Cost_Charge_p_MWh_yr
-|Inv_Cost_Energy_p_tonne_yr|Inv_Cost_Energy_p_MWh_yr
-|Fixed_OM_Cost_Energy_p_tonne_yr|Fixed_OM_Cost_Energy_p_MWh_yr
 
 #### Table 13: ThreeZones_Liquid/HSC_load_data_liquid_old.csv
 | Previous Column Names | Current Column Name
